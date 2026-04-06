@@ -1,0 +1,168 @@
+{
+  "version": "1.0",
+  "description": "Ground truth for AI Code Review Copilot stress test — 110 planted bugs across 7 files",
+  "total_bugs": 110,
+  "files": {
+    "server.py": {
+      "bug_count": 18,
+      "bugs": [
+        {"id": "BUG-01", "line": 17, "category": "SECURITY", "severity": "CRITICAL", "title": "Weak secret key from predictable MD5 hash"},
+        {"id": "BUG-02", "line": 20, "category": "SECURITY", "severity": "HIGH", "title": "Shared DB connection without thread safety"},
+        {"id": "BUG-03", "line": 32, "category": "SECURITY", "severity": "HIGH", "title": "Token validation only checks length"},
+        {"id": "BUG-04", "line": 48, "category": "SECURITY", "severity": "CRITICAL", "title": "SQL injection via f-string in login"},
+        {"id": "BUG-05", "line": 48, "category": "SECURITY", "severity": "MEDIUM", "title": "MD5 password hashing (weak)"},
+        {"id": "BUG-06", "line": 55, "category": "SECURITY", "severity": "MEDIUM", "title": "Cookie without httpOnly/secure flags"},
+        {"id": "BUG-07", "line": 60, "category": "SECURITY", "severity": "LOW", "title": "Username enumeration via error messages"},
+        {"id": "BUG-08", "line": 68, "category": "SECURITY", "severity": "CRITICAL", "title": "IDOR - no ownership check on profile"},
+        {"id": "BUG-09", "line": 81, "category": "SECURITY", "severity": "CRITICAL", "title": "Reflected XSS in HTML error response"},
+        {"id": "BUG-10", "line": 84, "category": "PERFORMANCE", "severity": "HIGH", "title": "Loading ALL products then filtering in Python"},
+        {"id": "BUG-11", "line": 92, "category": "SECURITY", "severity": "CRITICAL", "title": "Arbitrary code execution via pickle.loads"},
+        {"id": "BUG-12", "line": 103, "category": "SECURITY", "severity": "CRITICAL", "title": "OS command injection via os.system"},
+        {"id": "BUG-13", "line": 111, "category": "SECURITY", "severity": "CRITICAL", "title": "Path traversal in file read"},
+        {"id": "BUG-14", "line": 118, "category": "BUG", "severity": "MEDIUM", "title": "Race condition on shared DB connection"},
+        {"id": "BUG-15", "line": 128, "category": "SECURITY", "severity": "HIGH", "title": "No webhook signature verification"},
+        {"id": "BUG-16", "line": 140, "category": "SECURITY", "severity": "HIGH", "title": "No file type validation on upload"},
+        {"id": "BUG-17", "line": 141, "category": "SECURITY", "severity": "MEDIUM", "title": "Original filename used (path traversal)"},
+        {"id": "BUG-18", "line": 148, "category": "SECURITY", "severity": "CRITICAL", "title": "Debug mode with host 0.0.0.0"}
+      ]
+    },
+    "auth_service.ts": {
+      "bug_count": 13,
+      "bugs": [
+        {"id": "BUG-19", "line": 10, "category": "SECURITY", "severity": "CRITICAL", "title": "Hardcoded weak JWT secret"},
+        {"id": "BUG-20", "line": 13, "category": "SECURITY", "severity": "HIGH", "title": "DES-ECB encryption (insecure)"},
+        {"id": "BUG-21", "line": 38, "category": "SECURITY", "severity": "HIGH", "title": "MD5 for password hashing"},
+        {"id": "BUG-22", "line": 43, "category": "SECURITY", "severity": "MEDIUM", "title": "Timing attack on password comparison"},
+        {"id": "BUG-23", "line": 52, "category": "SECURITY", "severity": "HIGH", "title": "JWT token never expires + includes email"},
+        {"id": "BUG-24", "line": 62, "category": "SECURITY", "severity": "CRITICAL", "title": "No algorithm restriction (none attack)"},
+        {"id": "BUG-25", "line": 73, "category": "SECURITY", "severity": "CRITICAL", "title": "DES-ECB broken encryption"},
+        {"id": "BUG-26", "line": 95, "category": "BUG", "severity": "HIGH", "title": "Session memory leak — never cleaned up"},
+        {"id": "BUG-27", "line": 104, "category": "BUG", "severity": "MEDIUM", "title": "Session validates token string not JWT sig"},
+        {"id": "BUG-28", "line": 113, "category": "SECURITY", "severity": "HIGH", "title": "Role from JWT not DB (privilege escalation)"},
+        {"id": "BUG-29", "line": 123, "category": "BUG", "severity": "HIGH", "title": "Unknown role causes NaN comparison"},
+        {"id": "BUG-30", "line": 131, "category": "SECURITY", "severity": "HIGH", "title": "Predictable reset token"},
+        {"id": "BUG-31", "line": 137, "category": "SECURITY", "severity": "MEDIUM", "title": "Reset token valid for full hour, not single-use"}
+      ]
+    },
+    "dashboard.tsx": {
+      "bug_count": 14,
+      "bugs": [
+        {"id": "BUG-32", "line": 36, "category": "PERFORMANCE", "severity": "HIGH", "title": "1s polling interval with no cleanup"},
+        {"id": "BUG-33", "line": 45, "category": "PERFORMANCE", "severity": "HIGH", "title": "WebSocket never closed — memory leak"},
+        {"id": "BUG-34", "line": 48, "category": "PERFORMANCE", "severity": "MEDIUM", "title": "Unbounded array growth"},
+        {"id": "BUG-35", "line": 51, "category": "BUG", "severity": "MEDIUM", "title": "Error silently swallowed — no retry"},
+        {"id": "BUG-36", "line": 57, "category": "PERFORMANCE", "severity": "HIGH", "title": "useEffect without deps — infinite loop"},
+        {"id": "BUG-37", "line": 64, "category": "PERFORMANCE", "severity": "MEDIUM", "title": "N+1 avatar fetch per user"},
+        {"id": "BUG-38", "line": 74, "category": "PERFORMANCE", "severity": "HIGH", "title": "No debounce on search filter"},
+        {"id": "BUG-39", "line": 84, "category": "CODE_SMELL", "severity": "MEDIUM", "title": "God function with 6 action branches"},
+        {"id": "BUG-40", "line": 108, "category": "BUG", "severity": "MEDIUM", "title": "Object URL never revoked — memory leak"},
+        {"id": "BUG-41", "line": 113, "category": "CODE_SMELL", "severity": "MEDIUM", "title": "Duplicate metric card rendering"},
+        {"id": "BUG-42", "line": 148, "category": "SECURITY", "severity": "HIGH", "title": "dangerouslySetInnerHTML XSS"},
+        {"id": "BUG-43", "line": 155, "category": "ACCESSIBILITY", "severity": "MEDIUM", "title": "Input without label or ARIA"},
+        {"id": "BUG-44", "line": 163, "category": "ACCESSIBILITY", "severity": "MEDIUM", "title": "Table without caption/scope"},
+        {"id": "BUG-45", "line": 171, "category": "BUG", "severity": "LOW", "title": "Array index as React key"}
+      ]
+    },
+    "data_layer.js": {
+      "bug_count": 17,
+      "bugs": [
+        {"id": "BUG-46", "line": 9, "category": "SECURITY", "severity": "CRITICAL", "title": "Hardcoded database credentials in connection string"},
+        {"id": "BUG-47", "line": 26, "category": "SECURITY", "severity": "CRITICAL", "title": "NoSQL injection via direct query"},
+        {"id": "BUG-48", "line": 31, "category": "SECURITY", "severity": "CRITICAL", "title": "$where JS execution injection"},
+        {"id": "BUG-49", "line": 37, "category": "SECURITY", "severity": "HIGH", "title": "No field whitelist on update"},
+        {"id": "BUG-50", "line": 44, "category": "PERFORMANCE", "severity": "MEDIUM", "title": "No caching on product lookup"},
+        {"id": "BUG-51", "line": 51, "category": "PERFORMANCE", "severity": "CRITICAL", "title": "N+1 query in product+reviews"},
+        {"id": "BUG-52", "line": 56, "category": "PERFORMANCE", "severity": "MEDIUM", "title": "Rating calculated in app not DB"},
+        {"id": "BUG-53", "line": 59, "category": "BUG", "severity": "MEDIUM", "title": "Division by zero — NaN avgRating"},
+        {"id": "BUG-54", "line": 67, "category": "BUG", "severity": "CRITICAL", "title": "No transaction on order creation"},
+        {"id": "BUG-55", "line": 81, "category": "BUG", "severity": "CRITICAL", "title": "TOCTOU race condition on stock"},
+        {"id": "BUG-56", "line": 92, "category": "BUG", "severity": "HIGH", "title": "No stock rollback on payment failure"},
+        {"id": "BUG-57", "line": 104, "category": "BUG", "severity": "MEDIUM", "title": "Unhandled JSON.parse on corrupt cache"},
+        {"id": "BUG-58", "line": 109, "category": "BUG", "severity": "LOW", "title": "Redis failure crashes request"},
+        {"id": "BUG-59", "line": 118, "category": "SECURITY", "severity": "MEDIUM", "title": "No date validation in analytics"},
+        {"id": "BUG-60", "line": 127, "category": "SCALABILITY", "severity": "HIGH", "title": "Bulk insert without batching — OOM risk"},
+        {"id": "BUG-61", "line": 128, "category": "SECURITY", "severity": "MEDIUM", "title": "No sanitization on bulk import"},
+        {"id": "BUG-62", "line": 133, "category": "BUG", "severity": "MEDIUM", "title": "Deletes active user sessions"}
+      ]
+    },
+    "payment_processor.py": {
+      "bug_count": 21,
+      "bugs": [
+        {"id": "BUG-63", "line": 15, "category": "SECURITY", "severity": "CRITICAL", "title": "Stripe API keys hardcoded"},
+        {"id": "BUG-64", "line": 30, "category": "SECURITY", "severity": "HIGH", "title": "Sensitive data logged at INFO level"},
+        {"id": "BUG-65", "line": 35, "category": "SECURITY", "severity": "CRITICAL", "title": "Full card number + CVV logged"},
+        {"id": "BUG-66", "line": 38, "category": "BUG", "severity": "HIGH", "title": "Float arithmetic for money"},
+        {"id": "BUG-67", "line": 42, "category": "BUG", "severity": "MEDIUM", "title": "No validation on negative amounts"},
+        {"id": "BUG-68", "line": 47, "category": "SECURITY", "severity": "MEDIUM", "title": "Payment data sent over HTTP not HTTPS"},
+        {"id": "BUG-69", "line": 58, "category": "BUG", "severity": "CRITICAL", "title": "No idempotency — duplicate refunds possible"},
+        {"id": "BUG-70", "line": 60, "category": "BUG", "severity": "HIGH", "title": "Refund exceeds original charge"},
+        {"id": "BUG-71", "line": 70, "category": "BUG", "severity": "MEDIUM", "title": "No HTTP error handling on refund"},
+        {"id": "BUG-72", "line": 82, "category": "BUG", "severity": "CRITICAL", "title": "100% discount code in production"},
+        {"id": "BUG-73", "line": 85, "category": "BUG", "severity": "MEDIUM", "title": "Negative price from stacking discounts"},
+        {"id": "BUG-74", "line": 97, "category": "SCALABILITY", "severity": "CRITICAL", "title": "All subscriptions loaded into memory"},
+        {"id": "BUG-75", "line": 104, "category": "SECURITY", "severity": "CRITICAL", "title": "Storing raw card numbers (PCI violation)"},
+        {"id": "BUG-76", "line": 105, "category": "SECURITY", "severity": "CRITICAL", "title": "Storing CVV (PCI-DSS critical violation)"},
+        {"id": "BUG-77", "line": 112, "category": "BUG", "severity": "HIGH", "title": "Silent charge failure — service without payment"},
+        {"id": "BUG-78", "line": 116, "category": "BUG", "severity": "MEDIUM", "title": "No user notification on failed charge"},
+        {"id": "BUG-79", "line": 121, "category": "BUG", "severity": "HIGH", "title": "No auth check — any user can cancel any sub"},
+        {"id": "BUG-80", "line": 123, "category": "SECURITY", "severity": "HIGH", "title": "SQL injection in cancel query"},
+        {"id": "BUG-81", "line": 127, "category": "BUG", "severity": "MEDIUM", "title": "No pro-rata refund calculation"},
+        {"id": "BUG-82", "line": 136, "category": "CODE_SMELL", "severity": "HIGH", "title": "Magic numbers in tax calculation"},
+        {"id": "BUG-83", "line": 158, "category": "BUG", "severity": "MEDIUM", "title": "Float formatting shows wrong decimal places"}
+      ]
+    },
+    "api_gateway.ts": {
+      "bug_count": 13,
+      "bugs": [
+        {"id": "BUG-84", "line": 14, "category": "SECURITY", "severity": "HIGH", "title": "CORS wildcard allows any origin"},
+        {"id": "BUG-85", "line": 25, "category": "SCALABILITY", "severity": "CRITICAL", "title": "In-memory rate limiter won't scale"},
+        {"id": "BUG-86", "line": 31, "category": "SECURITY", "severity": "MEDIUM", "title": "X-Forwarded-For can be spoofed"},
+        {"id": "BUG-87", "line": 45, "category": "BUG", "severity": "HIGH", "title": "Rate limit store grows indefinitely"},
+        {"id": "BUG-88", "line": 58, "category": "SECURITY", "severity": "MEDIUM", "title": "Case-sensitive content-type check"},
+        {"id": "BUG-89", "line": 61, "category": "SECURITY", "severity": "HIGH", "title": "No request body size limit"},
+        {"id": "BUG-90", "line": 73, "category": "PERFORMANCE", "severity": "HIGH", "title": "No timeout on upstream requests"},
+        {"id": "BUG-91", "line": 78, "category": "SECURITY", "severity": "MEDIUM", "title": "Internal service URLs leaked in errors"},
+        {"id": "BUG-92", "line": 97, "category": "CODE_SMELL", "severity": "HIGH", "title": "Duplicate proxy logic across routes"},
+        {"id": "BUG-93", "line": 115, "category": "SECURITY", "severity": "MEDIUM", "title": "Health endpoint exposes architecture"},
+        {"id": "BUG-94", "line": 130, "category": "BUG", "severity": "HIGH", "title": "No unhandledRejection handler"},
+        {"id": "BUG-95", "line": 134, "category": "SECURITY", "severity": "MEDIUM", "title": "Stack trace leaked to client"},
+        {"id": "BUG-96", "line": 141, "category": "SECURITY", "severity": "LOW", "title": "Listening on 0.0.0.0"}
+      ]
+    },
+    "utils.py": {
+      "bug_count": 14,
+      "bugs": [
+        {"id": "BUG-97", "line": 19, "category": "SECURITY", "severity": "HIGH", "title": "Email regex allows XSS payloads"},
+        {"id": "BUG-98", "line": 23, "category": "SECURITY", "severity": "MEDIUM", "title": "Phone validation too permissive"},
+        {"id": "BUG-99", "line": 30, "category": "SECURITY", "severity": "MEDIUM", "title": "Min password 6 chars (too weak)"},
+        {"id": "BUG-100", "line": 37, "category": "SECURITY", "severity": "LOW", "title": "No special character requirement"},
+        {"id": "BUG-101", "line": 38, "category": "SECURITY", "severity": "LOW", "title": "No common password check"},
+        {"id": "BUG-102", "line": 48, "category": "SECURITY", "severity": "CRITICAL", "title": "Blacklist HTML sanitization bypassable"},
+        {"id": "BUG-103", "line": 55, "category": "SECURITY", "severity": "HIGH", "title": "Filename sanitization incomplete"},
+        {"id": "BUG-104", "line": 61, "category": "CODE_SMELL", "severity": "MEDIUM", "title": "Duplicate name formatting functions"},
+        {"id": "BUG-105", "line": 69, "category": "BUG", "severity": "MEDIUM", "title": "Float formatting edge case"},
+        {"id": "BUG-106", "line": 73, "category": "CODE_SMELL", "severity": "MEDIUM", "title": "Magic numbers in shipping calc"},
+        {"id": "BUG-107", "line": 93, "category": "PERFORMANCE", "severity": "HIGH", "title": "In-memory cache grows forever"},
+        {"id": "BUG-108", "line": 108, "category": "SECURITY", "severity": "HIGH", "title": "Logs sensitive request data"},
+        {"id": "BUG-109", "line": 112, "category": "CODE_SMELL", "severity": "HIGH", "title": "Dead code — deprecated function"},
+        {"id": "BUG-110", "line": 117, "category": "CODE_SMELL", "severity": "MEDIUM", "title": "Global mutable state — not thread-safe"}
+      ]
+    }
+  },
+  "summary": {
+    "by_category": {
+      "SECURITY": 52,
+      "BUG": 32,
+      "PERFORMANCE": 13,
+      "CODE_SMELL": 8,
+      "SCALABILITY": 3,
+      "ACCESSIBILITY": 2
+    },
+    "by_severity": {
+      "CRITICAL": 25,
+      "HIGH": 38,
+      "MEDIUM": 37,
+      "LOW": 10
+    }
+  }
+}
